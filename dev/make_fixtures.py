@@ -5,7 +5,7 @@ Times are relative to now, so re-run it to refresh them.
 
   python3 dev/make_fixtures.py live                    one account, "live" state
   python3 dev/make_fixtures.py critical --account work
-  python3 dev/make_fixtures.py demo                    four accounts, one per state
+  python3 dev/make_fixtures.py demo                    five accounts, one per account icon
   python3 dev/make_fixtures.py payload                 fake Claude Code status JSON on stdout
   python3 dev/make_fixtures.py payload --only five_hour   same, with the other window missing
   python3 dev/make_fixtures.py clear                   delete files this tool created
@@ -44,11 +44,13 @@ SCENARIOS = {
     "invalid": {"seen": 5, "valid": None, "five": None, "seven": None},
 }
 
+# One account per account icon; together they show all three statuses.
 DEMO = {
-    "personal": "live",
-    "work": "warning",
-    "side-project": "critical",
-    "old-laptop": "stale",
+    "default": "live",      # active
+    "work": "warning",      # active, high usage
+    "coffee": "critical",   # active, nearly used up
+    "laptop": "stale",      # idle
+    "misc": "broken",       # problem
 }
 
 
@@ -147,6 +149,7 @@ def main():
     elif args.what == "clear":
         clear(directory)
     elif args.what == "demo":
+        clear(directory)    # drop earlier fixtures so only the demo accounts remain
         for account, scenario in DEMO.items():
             write_fixture(directory, account, scenario, now, args.force)
     elif args.what in SCENARIOS:
