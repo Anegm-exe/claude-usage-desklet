@@ -8,7 +8,7 @@ Unofficial. Not affiliated with, endorsed by or sponsored by Anthropic. Claude i
 
 ## Demo
 
-[▶ Watch the demo video](docs/showcase-demo.mp4), a 3D tour of the desklet and its features.
+https://github.com/user-attachments/assets/f3a038d7-605c-4974-803b-d8a75c8f4f00
 
 ## How it works
 
