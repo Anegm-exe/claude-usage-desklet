@@ -6,6 +6,10 @@ A Cinnamon desklet for Linux Mint that shows your Claude Code usage limits: the 
 
 Unofficial. Not affiliated with, endorsed by or sponsored by Anthropic. Claude is a trademark of Anthropic.
 
+## Demo
+
+[▶ Watch the demo video](docs/showcase-demo.mp4), a 3D tour of the desklet and its features.
+
 ## How it works
 
 Claude Code runs a small bundled script, `bridge.py`, as its status line. The script saves only the two usage windows to a file in `~/.local/state/claude-usage@Anegm-exe/`, and the desklet reads that file. You add the script to Claude Code’s settings once, and the desklet shows you the exact entry to paste.
@@ -43,6 +47,12 @@ python3 dev/make_fixtures.py clear    # remove the fake data
 ## Status
 
 Version 0.9.x. The desklet has been tested with sample data. Testing against live data from a Claude subscription is still to come, and Claude Code has been reported to omit the usage limits in some versions.
+
+## Behind the project
+
+How the desklet evolved from a reference photo to 0.9.2, and the engineering behind it. Click the image to see it full size.
+
+[![Version history of the desklet and its architecture, decisions, solved problems and testing](docs/information.png)](docs/information.png)
 
 ## License
 
